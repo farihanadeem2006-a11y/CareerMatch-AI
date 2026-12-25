@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerMatch AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🤖 CareerMatch AI</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#how">How It Works</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <p class="tag">AI-POWERED JOB RECOMMENDATION</p>
+        <h1>Find jobs that<br><span>match your skills.</span></h1>
+        <p class="subtitle">
+            Paste your resume and let the AI compare your skills
+            with available jobs.
+        </p>
+    </section>
+
+    <section class="analyzer">
+
+        <form method="POST">
+
+            <label for="resume">📄 Your Resume</label>
+
+            <textarea
+                id="resume"
+                name="resume"
+                placeholder="Example:
+
+BS Computer Science
+Skills: Python, Java, SQL, Machine Learning, Pandas, NumPy
+Projects: Food Ordering System, Machine Learning project..."
+            >{{ resume }}</textarea>
+
+            <button type="submit">🔍 Analyze Resume</button>
+
+        </form>
+
+    </section>
+
+    {% if resume_skills %}
+
+    <section class="skills-section">
+        <h2>Skills Detected</h2>
+
+        <div class="skill-list">
+            {% for skill in resume_skills %}
+                <span class="skill good">{{ skill.title() }}</span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="results">
+        <div class="section-heading">
+            <div>
+                <p class="tag">AI RESULTS</p>
+                <h2>Recommended Jobs</h2>
+            </div>
+            <p>{{ results|length }} jobs analyzed</p>
+        </div>
+
+        {% for job in results %}
+
+        <article class="job-card">
+
+            <div class="job-top">
+                <div>
+                    <h3>{{ job.title }}</h3>
+                    <p>Based on your resume and required skills</p>
+                </div>
+
+                <div class="score">
+                    <strong>{{ job.score }}%</strong>
+                    <small>Match</small>
+                </div>
+            </div>
+
+            <div class="bar">
+                <div class="bar-fill" style="width: {{ job.score }}%;"></div>
+            </div>
+
+            <div class="job-details">
+
+                <div>
+                    <h4>✓ Matching Skills</h4>
+
+                    {% if job.matched %}
+                        {% for skill in job.matched %}
+                            <span class="skill good">{{ skill.title() }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p class="muted">No direct skill matches.</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <h4>✗ Missing Skills</h4>
+
+                    {% if job.missing %}
+                        {% for skill in job.missing %}
+                            <span class="skill missing">{{ skill.title() }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p class="muted">No missing skills.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+    </section>
+
+    {% elif resume %}
+
+        <section class="empty">
+            <h2>No known skills found</h2>
+            <p>
+                Try mentioning skills such as Python, SQL, Pandas,
+                Machine Learning, Django, Git, HTML, CSS or React.
+            </p>
+        </section>
+
+    {% endif %}
+
+    <section class="how" id="how">
+        <p class="tag">UNDERSTAND THE AI</p>
+        <h2>How does it work?</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <span>01</span>
+                <h3>Resume</h3>
+                <p>You provide your resume text.</p>
+            </div>
+
+            <div class="step">
+                <span>02</span>
+                <h3>NLP</h3>
+                <p>TF-IDF converts the resume and job text into numerical vectors.</p>
+            </div>
+
+            <div class="step">
+                <span>03</span>
+                <h3>Similarity</h3>
+                <p>Cosine similarity compares the resume with each job.</p>
+            </div>
+
+            <div class="step">
+                <span>04</span>
+                <h3>Recommendation</h3>
+                <p>The system ranks jobs and shows missing skills.</p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    CareerMatch AI · Student AI/ML Project
+</footer>
+
+</body>
+</html>
