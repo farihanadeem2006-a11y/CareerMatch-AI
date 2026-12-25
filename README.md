@@ -59,7 +59,8 @@ For every job, it calculates:
 
 1. Text similarity using TF-IDF + cosine similarity.
 2. Direct skill matching.
-3. A combined score:
+   
+4. A combined score:
    60% text similarity + 40% skill matching.
 
 This is intentionally a small learning project. Later you can add PDF upload, a database, embeddings, user accounts, real job APIs, and deployment.
